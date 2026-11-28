@@ -32,7 +32,7 @@ def ask_gigachat(messages: list, mock_mode=None) -> str:
         # 2. Создаем объект Chat (создаем запрос)
         chat_request = Chat(
             messages=giga_messages,
-            temperature=0.,
+            temperature=0.3,
         )
 
         with GigaChat(credentials=key, verify_ssl_certs=False, model="GigaChat-2") as client:
