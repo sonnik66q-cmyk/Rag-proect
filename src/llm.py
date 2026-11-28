@@ -18,7 +18,7 @@ def ask_gigachat(messages: list, mock_mode=None) -> str:
         return "❌ Ошибка: Ключ не найден в файле .env"
 
     try:
-        # 1. Преобразуем список словарей в список объектов Messages
+        # 1. Преобразуем список словарей в список объектов Messages, т.к. гигачат не понимает словарь
         giga_messages = []
         for msg in messages:
             role = msg["role"]
@@ -29,8 +29,11 @@ def ask_gigachat(messages: list, mock_mode=None) -> str:
             elif role == "assistant":
                 giga_messages.append(Messages(role=MessagesRole.ASSISTANT, content=msg["content"]))
 
-        # 2. Создаем объект Chat (обертку для запроса)
-        chat_request = Chat(messages=giga_messages)
+        # 2. Создаем объект Chat (создаем запрос)
+        chat_request = Chat(
+            messages=giga_messages,
+            temperature=0.,
+        )
 
         with GigaChat(credentials=key, verify_ssl_certs=False, model="GigaChat-2") as client:
             # 3. Отправляем объект Chat
